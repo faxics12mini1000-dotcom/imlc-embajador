@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Examen de ejemplo: Secundaria · IA en las escuelas – Carlo Serafín</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <main id="contenido" class="wrap">
+    <header class="exam-head">
+      <a class="back" href="../index.html#competencias">← Volver a las mini competencias</a>
+      <p class="eyebrow">Examen de ejemplo · Nivel 03</p>
+      <h1>Secundaria</h1>
+      <p>Cinco preguntas sobre árboles de decisión, errores de un clasificador y datos sesgados. Elige una respuesta en cada una y al final presiona “Revisar”.</p>
+    </header>
+
+    <form class="exam" data-exam>
+      <fieldset class="q" data-answer="c">
+        <legend><span class="q__n">Pregunta 1 · Árbol de decisión</span>Este árbol clasifica animales. ¿Qué responde para un delfín?</legend>
+<pre class="q__extra">¿Tiene plumas?
+├─ Sí → ave
+└─ No → ¿Vive en el agua?
+        ├─ Sí → pez
+        └─ No → mamífero</pre>
+        <div class="options">
+          <label class="option"><input type="radio" name="q1" value="a"><span>“Mamífero”, y acierta.</span></label>
+          <label class="option"><input type="radio" name="q1" value="b"><span>“Ave”, y se equivoca.</span></label>
+          <label class="option"><input type="radio" name="q1" value="c"><span>“Pez”, y se equivoca: el delfín es mamífero.</span></label>
+          <label class="option"><input type="radio" name="q1" value="d"><span>“Pez”, y acierta.</span></label>
+        </div>
+        <div class="feedback" hidden><strong></strong><p>El delfín no tiene plumas y vive en el agua, así que el árbol dice “pez”. El árbol es demasiado simple: “vivir en el agua” no basta para ser pez.</p></div>
+      </fieldset>
+
+      <fieldset class="q" data-answer="b">
+        <legend><span class="q__n">Pregunta 2 · Árbol de decisión</span>Hoy no llueve y la escuela está a 3 km. Según este árbol, ¿cómo te vas?</legend>
+<pre class="q__extra">¿Llueve?
+├─ Sí → camión
+└─ No → ¿La distancia es mayor a 5 km?
+        ├─ Sí → camión
+        └─ No → bici</pre>
+        <div class="options">
+          <label class="option"><input type="radio" name="q2" value="a"><span>En camión</span></label>
+          <label class="option"><input type="radio" name="q2" value="b"><span>En bici</span></label>
+          <label class="option"><input type="radio" name="q2" value="c"><span>El árbol no puede decidir</span></label>
+        </div>
+        <div class="feedback" hidden><strong></strong><p>No llueve → pasas a la segunda pregunta. 3 km no es mayor a 5 km → bici.</p></div>
+      </fieldset>
+
+      <fieldset class="q" data-answer="c">
+        <legend><span class="q__n">Pregunta 3 · Errores de un clasificador</span>Un detector de spam revisa 100 correos. 40 son spam de verdad y detecta 30 de ellos. Además, marca como spam 5 correos normales. ¿Cuántos errores cometió en total?</legend>
+        <div class="options">
+          <label class="option"><input type="radio" name="q3" value="a"><span>5</span></label>
+          <label class="option"><input type="radio" name="q3" value="b"><span>10</span></label>
+          <label class="option"><input type="radio" name="q3" value="c"><span>15</span></label>
+          <label class="option"><input type="radio" name="q3" value="d"><span>35</span></label>
+        </div>
+        <div class="feedback" hidden><strong></strong><p>Hay dos tipos de error: 10 spam que no detectó (40 − 30) y 5 correos normales marcados como spam. 10 + 5 = 15.</p></div>
+      </fieldset>
+
+      <fieldset class="q" data-answer="a">
+        <legend><span class="q__n">Pregunta 4 · Datos sesgados</span>Un modelo que reconoce caras se entrenó casi solo con fotos de adultos. ¿Qué es lo más probable?</legend>
+        <div class="options">
+          <label class="option"><input type="radio" name="q4" value="a"><span>Funcionará peor con caras de niños.</span></label>
+          <label class="option"><input type="radio" name="q4" value="b"><span>Funcionará igual de bien con todas las edades.</span></label>
+          <label class="option"><input type="radio" name="q4" value="c"><span>Funcionará mejor con niños, porque sus caras son más sencillas.</span></label>
+        </div>
+        <div class="feedback" hidden><strong></strong><p>Un modelo aprende de los ejemplos que ve. Si casi no vio niños, es probable que se equivoque más con ellos: eso es un sesgo en los datos.</p></div>
+      </fieldset>
+
+      <fieldset class="q" data-answer="d">
+        <legend><span class="q__n">Pregunta 5 · Datos sesgados</span>Para saber qué deporte prefieren los alumnos de toda la escuela, alguien encuesta solo al equipo de futbol. ¿Cuál es el problema?</legend>
+        <div class="options">
+          <label class="option"><input type="radio" name="q5" value="a"><span>Ninguno, si el equipo es grande.</span></label>
+          <label class="option"><input type="radio" name="q5" value="b"><span>Que se tardarían mucho en contestar.</span></label>
+          <label class="option"><input type="radio" name="q5" value="c"><span>Que el futbol no es un deporte olímpico.</span></label>
+          <label class="option"><input type="radio" name="q5" value="d"><span>La muestra no representa a toda la escuela: el futbol saldrá favorecido.</span></label>
+        </div>
+        <div class="feedback" hidden><strong></strong><p>Quienes están en el equipo de futbol probablemente prefieren el futbol. Los datos deben parecerse al grupo sobre el que quieres concluir.</p></div>
+      </fieldset>
+
+      <div class="exam__actions">
+        <button class="btn" type="submit">Revisar</button>
+        <button class="btn btn--ghost" type="button" data-reset>Reintentar</button>
+        <p class="score" tabindex="-1" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <nav class="exam-nav" aria-label="Otros niveles">
+      <a href="preescolar.html">Preescolar – 2° primaria</a>
+      <a href="primaria.html">3° – 6° primaria</a>
+      <a href="prepa.html">Prepa</a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p>Preguntas originales de ejemplo. No son reactivos oficiales.</p>
+      <p>Sitio personal. No afiliado oficialmente a la IMLC.</p>
+    </div>
+  </footer>
+  <script src="../main.js"></script>
+</body>
+</html>

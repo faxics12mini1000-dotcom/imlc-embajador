@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Examen de ejemplo: Prepa · IA en las escuelas – Carlo Serafín</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <main id="contenido" class="wrap">
+    <header class="exam-head">
+      <a class="back" href="../index.html#competencias">← Volver a las mini competencias</a>
+      <p class="eyebrow">Examen de ejemplo · Nivel 04</p>
+      <h1>Prepa</h1>
+      <p>Cinco preguntas sobre sobreajuste, exactitud contra un baseline, fuga de datos y lectura de código Python corto. Elige una respuesta en cada una y al final presiona “Revisar”.</p>
+    </header>
+
+    <form class="exam" data-exam>
+      <fieldset class="q" data-answer="b">
+        <legend><span class="q__n">Pregunta 1 · Sobreajuste</span>Un modelo obtiene 100&nbsp;% de exactitud con los datos de entrenamiento, pero solo 62&nbsp;% con datos nuevos de prueba. ¿Qué es lo más probable?</legend>
+        <div class="options">
+          <label class="option"><input type="radio" name="q1" value="a"><span>El modelo es excelente; el conjunto de prueba está mal.</span></label>
+          <label class="option"><input type="radio" name="q1" value="b"><span>El modelo se memorizó los datos de entrenamiento (sobreajuste).</span></label>
+          <label class="option"><input type="radio" name="q1" value="c"><span>El modelo es demasiado simple (subajuste).</span></label>
+          <label class="option"><input type="radio" name="q1" value="d"><span>Hay que entrenarlo más tiempo con los mismos datos.</span></label>
+        </div>
+        <div class="feedback" hidden><strong></strong><p>Una gran diferencia entre entrenamiento y prueba indica que el modelo aprendió detalles de esos ejemplos en lugar de patrones que generalicen.</p></div>
+      </fieldset>
+
+      <fieldset class="q" data-answer="c">
+        <legend><span class="q__n">Pregunta 2 · Exactitud vs. baseline</span>En un banco, 95&nbsp;% de las transacciones son legítimas y 5&nbsp;% son fraude. Un modelo tiene 95&nbsp;% de exactitud. ¿Qué conclusión es correcta?</legend>
+        <div class="options">
+          <label class="option"><input type="radio" name="q2" value="a"><span>Es un gran modelo: acierta 95 de cada 100.</span></label>
+          <label class="option"><input type="radio" name="q2" value="b"><span>Detecta 95&nbsp;% de los fraudes.</span></label>
+          <label class="option"><input type="radio" name="q2" value="c"><span>No demuestra nada: decir siempre “legítima” también logra 95&nbsp;%.</span></label>
+          <label class="option"><input type="radio" name="q2" value="d"><span>Tiene 5&nbsp;% de falsos positivos.</span></label>
+        </div>
+        <div class="feedback" hidden><strong></strong><p>El baseline de predecir siempre la clase mayoritaria ya da 95&nbsp;%. Hay que superarlo y mirar cuántos fraudes detecta realmente.</p></div>
+      </fieldset>
+
+      <fieldset class="q" data-answer="a">
+        <legend><span class="q__n">Pregunta 3 · Fuga de datos</span>Quieres predecir a mitad del semestre si un alumno va a reprobar. ¿Qué columna NO deberías usar como entrada del modelo?</legend>
+        <div class="options">
+          <label class="option"><input type="radio" name="q3" value="a"><span>La calificación final del semestre.</span></label>
+          <label class="option"><input type="radio" name="q3" value="b"><span>Las faltas hasta la semana 8.</span></label>
+          <label class="option"><input type="radio" name="q3" value="c"><span>La calificación del primer parcial.</span></label>
+          <label class="option"><input type="radio" name="q3" value="d"><span>Las tareas entregadas hasta hoy.</span></label>
+        </div>
+        <div class="feedback" hidden><strong></strong><p>La calificación final no existe aún cuando quieres predecir y casi contiene la respuesta. Usarla es fuga de datos: el modelo se ve perfecto en pruebas y falla en la realidad.</p></div>
+      </fieldset>
+
+      <fieldset class="q" data-answer="a">
+        <legend><span class="q__n">Pregunta 4 · Leer Python</span>¿Qué imprime este código?</legend>
+<pre class="q__extra"><code>datos = [3, 8, 1, 9, 4]
+umbral = 4
+etiquetas = ["alto" if x &gt; umbral else "bajo" for x in datos]
+print(etiquetas.count("alto"))</code></pre>
+        <div class="options">
+          <label class="option"><input type="radio" name="q4" value="a"><span>2</span></label>
+          <label class="option"><input type="radio" name="q4" value="b"><span>3</span></label>
+          <label class="option"><input type="radio" name="q4" value="c"><span>1</span></label>
+          <label class="option"><input type="radio" name="q4" value="d"><span>["bajo", "alto", "bajo", "alto", "bajo"]</span></label>
+        </div>
+        <div class="feedback" hidden><strong></strong><p>Solo 8 y 9 son mayores que 4 (el 4 no cuenta porque la comparación es estricta). <code>count("alto")</code> devuelve 2.</p></div>
+      </fieldset>
+
+      <fieldset class="q" data-answer="b">
+        <legend><span class="q__n">Pregunta 5 · Leer Python</span>¿Qué imprime este código?</legend>
+<pre class="q__extra"><code>y_real = [1, 0, 1, 1, 0]
+y_pred = [1, 0, 0, 1, 1]
+aciertos = sum(1 for r, p in zip(y_real, y_pred) if r == p)
+print(aciertos / len(y_real))</code></pre>
+        <div class="options">
+          <label class="option"><input type="radio" name="q5" value="a"><span>3</span></label>
+          <label class="option"><input type="radio" name="q5" value="b"><span>0.6</span></label>
+          <label class="option"><input type="radio" name="q5" value="c"><span>0.4</span></label>
+          <label class="option"><input type="radio" name="q5" value="d"><span>0.8</span></label>
+        </div>
+        <div class="feedback" hidden><strong></strong><p>Coinciden la primera, la segunda y la cuarta posición: son 3 aciertos de 5. El código calcula la exactitud: 3 / 5 = 0.6.</p></div>
+      </fieldset>
+
+      <div class="exam__actions">
+        <button class="btn" type="submit">Revisar</button>
+        <button class="btn btn--ghost" type="button" data-reset>Reintentar</button>
+        <p class="score" tabindex="-1" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <nav class="exam-nav" aria-label="Otros niveles">
+      <a href="preescolar.html">Preescolar – 2° primaria</a>
+      <a href="primaria.html">3° – 6° primaria</a>
+      <a href="secundaria.html">Secundaria</a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p>Preguntas originales de ejemplo. No son reactivos oficiales.</p>
+      <p>Sitio personal. No afiliado oficialmente a la IMLC.</p>
+    </div>
+  </footer>
+  <script src="../main.js"></script>
+</body>
+</html>
